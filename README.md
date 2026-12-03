@@ -4,7 +4,7 @@ A full-stack autocomplete demo using a Python Trie, Flask API, and HTML/CSS/Java
 
 ## Features
 
-- Loads a JSON dataset containing 10,005 dictionary words and popularity scores.
+- Loads a JSON dataset containing 310,806 dictionary words and popularity scores.
 - Inserts words into a Trie and searches by prefix.
 - Returns every matching word, sorted by popularity (descending), then alphabetically for ties.
 - Runs a separate linear-search baseline and reports structural operation counts.
