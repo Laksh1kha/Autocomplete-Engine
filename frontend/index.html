@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A Trie-powered autocomplete search demo.">
+  <title>Prefix — Autocomplete Engine</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Prefix home"><span class="brand-mark">P</span> prefix<span class="brand-dot">.</span></a>
+      <span class="status"><span class="status-dot"></span> Trie engine online</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">DATA STRUCTURES · SEARCH SYSTEM</p>
+      <h1>Find the word<br><span>before you finish.</span></h1>
+      <p class="intro">Type a prefix. The Trie finds matching words and ranks them by popularity.</p>
+
+      <div class="search-wrap">
+        <label for="searchInput" class="sr-only">Search by prefix</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Try “app”, “com” or “pre”" autocomplete="off" spellcheck="false" maxlength="50">
+        <kbd>LIVE SEARCH</kbd>
+      </div>
+      <p class="hint" id="hint">Start typing at least one letter (A–Z).</p>
+    </section>
+
+    <section class="results-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR RESULTS</p><h2>Suggestions</h2></div>
+        <span class="result-count" id="resultCount">Waiting for input</span>
+      </div>
+      <div class="results-panel" id="resultsPanel">
+        <div class="empty-state"><span class="empty-icon">⌕</span><strong>Your suggestions will appear here</strong><span>Enter a prefix to begin searching.</span></div>
+      </div>
+    </section>
+
+    <section class="metrics-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">ALGORITHM COMPARISON</p><h2>How much work was avoided?</h2></div>
+      </div>
+      <div class="metric-grid">
+        <article class="metric-card"><span class="metric-label">Dataset size</span><strong id="datasetSize">—</strong><span class="metric-sub">words loaded</span></article>
+        <article class="metric-card"><span class="metric-label">Linear search</span><strong id="linearChecks">—</strong><span class="metric-sub">word entries checked</span></article>
+        <article class="metric-card"><span class="metric-label">Trie traversal</span><strong id="trieVisits">—</strong><span class="metric-sub">Trie nodes visited</span></article>
+        <article class="metric-card accent-card"><span class="metric-label">Non-matches avoided</span><strong id="avoided">—</strong><span class="metric-sub">not individually checked as words</span></article>
+      </div>
+      <p class="metric-note" id="metricNote">Search to see the comparison. Counts describe algorithm operations, not elapsed time.</p>
+    </section>
+
+    <footer><span>Built with Python · Flask · Trie</span><span id="datasetNote">Loading dataset information…</span></footer>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>
